@@ -1,0 +1,45 @@
+digraph self_maintenance {
+  rankdir=TB; fontname="Helvetica"; labelloc="t";
+  label="SEMPL self-maintenance: recovered governance gate and its counterfactual";
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+  subgraph cluster_before {
+    label="BEFORE - governed (approve before commit)"; style="filled"; color="#f6f6f6"; fontsize=11;
+    before_em1 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em1\ndetect(spec_gap)"];
+    before_em2 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em2\npropose(proposed_amendment)"];
+    before_em3 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em3\ngenerate(review_decision)"];
+    before_bridge_em4_0 [shape=ellipse, style="filled,rounded", fillcolor="#eeeeee", fontcolor="#666666", label="bridge_em4_0\nsend(proposed_amendment)"];
+    before_em4 [shape=box, style="filled,rounded", fillcolor="#ffe0b2", fontcolor="#000000", label="em4\napprove(proposed_amendment)"];
+    before_em5 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em5\ntest(test_result)"];
+    before_bridge_em6_1 [shape=ellipse, style="filled,rounded", fillcolor="#eeeeee", fontcolor="#666666", label="bridge_em6_1\nsend(proposed_amendment)"];
+    before_em6 [shape=box, style="filled,rounded", fillcolor="#ffe0b2", fontcolor="#000000", label="em6\ntransfer(proposed_amendment)"];
+    before_em7 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em7\nintegrate(committed_change)"];
+    before_em1 -> before_em2 [color="#888888"];
+    before_em2 -> before_em3 [color="#888888"];
+    before_em3 -> before_bridge_em4_0 [color="#888888"];
+    before_bridge_em4_0 -> before_em4 [color="#888888"];
+    before_em4 -> before_em5 [color="#888888"];
+    before_em5 -> before_bridge_em6_1 [color="#888888"];
+    before_bridge_em6_1 -> before_em6 [color="#888888"];
+    before_em6 -> before_em7 [color="#888888"];
+    before_em4 -> before_em6 [color="#c0392b", penwidth=2.2, label="approval gate", fontcolor="#c0392b"];
+  }
+  subgraph cluster_after {
+    label="AFTER - approve removed (counterfactual)"; style="filled"; color="#f6f6f6"; fontsize=11;
+    after_em1 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em1\ndetect(spec_gap)"];
+    after_em2 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em2\npropose(proposed_amendment)"];
+    after_em3 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em3\ngenerate(review_decision)"];
+    after_em5 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em5\ntest(test_result)"];
+    after_bridge_em6_0 [shape=ellipse, style="filled,rounded", fillcolor="#eeeeee", fontcolor="#666666", label="bridge_em6_0\nsend(proposed_amendment)"];
+    after_em6 [shape=box, style="filled,rounded", fillcolor="#ffe0b2", fontcolor="#000000", label="em6\ntransfer(proposed_amendment)"];
+    after_em7 [shape=box, style="filled,rounded", fillcolor="#d6e8ff", fontcolor="#000000", label="em7\nintegrate(committed_change)"];
+    after_em1 -> after_em2 [color="#888888"];
+    after_em2 -> after_em3 [color="#888888"];
+    after_em3 -> after_em5 [color="#888888"];
+    after_em5 -> after_bridge_em6_0 [color="#888888"];
+    after_bridge_em6_0 -> after_em6 [color="#888888"];
+    after_em6 -> after_em7 [color="#888888"];
+    after_note [shape=note, style="filled", fillcolor="#fdEDEC", fontcolor="#c0392b", label="approval guarantee LOST\n(no approve -> commit gate)"];
+    after_em6 -> after_note [style=invis];
+  }
+}
